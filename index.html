@@ -244,37 +244,73 @@ main{flex:1;display:grid;grid-template-columns:1fr 360px;min-height:0}
 .tag.hand{background:var(--hc,#f3c766);color:#111;text-transform:none;letter-spacing:0;font-size:13px;font-weight:900;padding:4px 12px;box-shadow:0 0 16px color-mix(in srgb,var(--hc,#f3c766) 60%,transparent),0 3px 8px rgba(0,0,0,.4)}
 .tag.off{background:rgba(255,77,94,.25);color:#ffb3ba}
 
-/* ===== Nhân vật: đầu là ảnh đại diện, có thân + 2 tay cầm bảng tên ===== */
-.cbody{position:relative;width:calc(var(--av)*.86);height:calc(var(--av)*.66);margin-top:calc(var(--av)*-.08);transform-origin:50% 100%}
-.cbody .torso{position:absolute;inset:0;z-index:1;border-radius:46% 46% 22% 22%/80% 80% 20% 20%;
-  background:linear-gradient(180deg,var(--pc),color-mix(in srgb,var(--pc) 50%,#000));box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -6px 10px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.4);animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.cbody .torso::before{content:'';position:absolute;left:50%;top:0;width:34%;height:42%;transform:translateX(-50%);background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);opacity:.9}
-.cbody .torso::after{content:'';position:absolute;left:50%;top:44%;width:7px;height:7px;border-radius:50%;transform:translateX(-50%);background:rgba(255,255,255,.75);box-shadow:0 10px 0 rgba(255,255,255,.75)}
-.cbody .arm{position:absolute;top:16%;z-index:4;width:calc(var(--av)*.17);height:calc(var(--av)*.5);border-radius:99px;transform-origin:50% 12%;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 85%,#000),color-mix(in srgb,var(--pc) 60%,#000));transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.cbody .arm::after{content:'';position:absolute;bottom:calc(var(--av)*-.06);left:50%;transform:translateX(-50%);width:135%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe5cc,#f2b98f);box-shadow:inset -2px -2px 0 rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.3)}
-.cbody .arm.l{left:-4%;transform:rotate(22deg)}
-.cbody .arm.r{right:-4%;transform:rotate(-22deg)}
-.seat .plate{margin-top:calc(var(--av)*-.22)}
-@keyframes breathe{50%{transform:scaleY(1.05) scaleX(.98)}}
-/* cảm xúc theo tình huống */
-.mfx{position:absolute;right:-14px;top:-10px;font-size:calc(var(--av)*.34);z-index:6;animation:mfx 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-@keyframes mfx{50%{transform:translateY(-5px) rotate(8deg)}}
-.seat.mood-think .avwrap{animation:think 2.4s ease-in-out infinite}
-@keyframes think{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-.seat.mood-think .arm.r{transform:rotate(-150deg);animation:scratch .5s ease-in-out infinite alternate}
-@keyframes scratch{to{transform:rotate(-165deg)}}
-.seat.mood-win .avwrap,.seat.mood-win .cbody{animation:jump .6s cubic-bezier(.3,.6,.4,1) infinite alternate}
-@keyframes jump{to{transform:translateY(-12px)}}
-.seat.mood-win .arm.l{transform:rotate(155deg)}.seat.mood-win .arm.r{transform:rotate(-155deg)}
-.seat.mood-sad .avwrap{transform:translateY(5px) rotate(-10deg)}
-.seat.mood-sad .cbody{transform:scaleY(.86)}
-.seat.mood-sad .arm.l{transform:rotate(6deg)}.seat.mood-sad .arm.r{transform:rotate(-6deg)}
-.seat.mood-hype .arm.l{transform:rotate(120deg)}.seat.mood-hype .arm.r{transform:rotate(-120deg)}
-.seat.mood-hype .avwrap{animation:hype .35s ease-in-out infinite alternate}
-@keyframes hype{to{transform:scale(1.06)}}
+/* ===== Nhân vật bựa: đầu là ảnh đại diện, thân hoạt hình viền đậm, găng tay to, chân đung đưa ===== */
+.seat{--ink:#15121c}
+.cbody{position:relative;width:calc(var(--av)*1.02);height:calc(var(--av)*.78);margin-top:calc(var(--av)*-.1);transform-origin:50% 100%}
+.cbody .torso{position:absolute;inset:0;z-index:1;border:2.5px solid var(--ink);border-radius:50% 50% 30% 30%/75% 75% 25% 25%;overflow:hidden;
+  background:linear-gradient(180deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#000));
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.25),0 5px 12px rgba(0,0,0,.45);animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 100%}
+/* kiểu áo theo từng người */
+.cbody.v1 .torso{background:repeating-linear-gradient(180deg,var(--pc) 0 7px,#fff 7px 11px)}
+.cbody.v2 .torso{background:radial-gradient(circle at 25% 35%,#ffe14d 0 3px,transparent 4px) 0 0/16px 16px,radial-gradient(circle at 70% 75%,#ff5fa2 0 3px,transparent 4px) 0 0/18px 18px,linear-gradient(180deg,var(--pc),color-mix(in srgb,var(--pc) 60%,#000))}
+.cbody.v3 .torso{background:linear-gradient(90deg,#23263a 0 36%,#fff 36% 64%,#23263a 64%)}
+.cbody.v3 .torso::after{content:'';position:absolute;left:50%;top:6%;width:16%;height:70%;transform:translateX(-50%);background:linear-gradient(180deg,#e0263f,#9b1023);clip-path:polygon(30% 0,70% 0,60% 18%,100% 85%,50% 100%,0 85%,40% 18%)}
+.cbody.v0 .torso::after{content:'♠';position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);font-size:calc(var(--av)*.32);color:rgba(255,255,255,.85);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cbody.v1 .torso::after,.cbody.v2 .torso::after{content:'';position:absolute;left:50%;top:-2px;width:30%;height:28%;transform:translateX(-50%);background:var(--ink);border-radius:0 0 50% 50%}
+/* tay + găng trắng to */
+.cbody .arm{position:absolute;top:12%;z-index:4;width:calc(var(--av)*.19);height:calc(var(--av)*.56);border:2.5px solid var(--ink);border-radius:99px;transform-origin:50% 10%;
+  background:color-mix(in srgb,var(--pc) 80%,#000);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cbody .arm::after{content:'';position:absolute;bottom:calc(var(--av)*-.12);left:50%;transform:translateX(-50%);width:calc(var(--av)*.3);height:calc(var(--av)*.27);border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle at 35% 30%,#fff,#e9e6f2);border:2.5px solid var(--ink);box-shadow:inset 0 calc(var(--av)*-.04) 0 rgba(0,0,0,.08)}
+.cbody .arm.l{left:-8%;transform:rotate(26deg)}
+.cbody .arm.r{right:-8%;transform:rotate(-26deg)}
+/* chân đung đưa dưới bảng tên */
+.cbody .leg{position:absolute;top:70%;z-index:0;width:calc(var(--av)*.15);height:calc(var(--av)*.3 + 46px);border:2.5px solid var(--ink);border-top:0;border-radius:0 0 8px 8px;transform-origin:50% 0;
+  background:#2b3150;animation:kick 1.1s ease-in-out infinite alternate}
+.cbody .leg::after{content:'';position:absolute;bottom:-6px;width:calc(var(--av)*.3);height:calc(var(--av)*.15);background:#e8453c;border:2.5px solid var(--ink);border-radius:60% 70% 30% 30%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.cbody .leg.l{left:18%}.cbody .leg.l::after{right:-4px}
+.cbody .leg.r{right:18%;animation-delay:-.55s}.cbody .leg.r::after{left:-4px;transform:scaleX(-1)}
+@keyframes kick{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+.seat .plate{margin-top:calc(var(--av)*-.26)}
+.seat .tag{position:relative;z-index:4}
+@keyframes breathe{50%{transform:scaleY(1.06) scaleX(.97)}}
+/* phụ kiện trên đầu */
+.hat{position:absolute;left:-30%;top:-38%;z-index:5;font-size:calc(var(--av)*.62);transform:rotate(-24deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.5));pointer-events:none}
+.must{position:absolute;left:50%;top:64%;width:52%;height:15%;transform:translateX(-50%);z-index:4;pointer-events:none}
+.must::before,.must::after{content:'';position:absolute;top:0;width:52%;height:100%;background:#2a1a10;border:1.5px solid #000}
+.must::before{left:0;border-radius:90% 10% 50% 60%;transform:rotate(-14deg)}
+.must::after{right:0;border-radius:10% 90% 60% 50%;transform:rotate(14deg)}
+.shades{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:calc(var(--av)*.62);z-index:5;pointer-events:none;animation:shades .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes shades{from{transform:translate(-50%,-60px)}}
+.tears{position:absolute;inset:0;z-index:5;pointer-events:none}
+.tears i{position:absolute;top:42%;width:7px;height:10px;background:#6ec6ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:1px solid #2a7fc0;animation:tear 1s ease-in infinite}
+.tears i:first-child{left:26%}.tears i:last-child{right:26%;animation-delay:-.5s}
+@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:0}}
+/* cảm xúc lố */
+.mfx{position:absolute;right:-18px;top:-16px;font-size:calc(var(--av)*.46);z-index:6;animation:mfx 1.4s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+@keyframes mfx{50%{transform:translateY(-6px) rotate(10deg) scale(1.1)}}
+.seat.mood-think .avwrap{animation:think 2s ease-in-out infinite}
+@keyframes think{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.seat.mood-think .arm.r{transform:rotate(-155deg);animation:scratch .35s ease-in-out infinite alternate}
+@keyframes scratch{from{transform:rotate(-145deg)}to{transform:rotate(-170deg)}}
+.seat.mood-think .arm.l{transform:rotate(40deg)}
+.seat.mood-win .avwrap,.seat.mood-win .cbody{animation:jump .45s cubic-bezier(.3,.6,.4,1) infinite alternate}
+@keyframes jump{to{transform:translateY(-16px) rotate(4deg)}}
+.seat.mood-win .arm.l{animation:waveL .3s ease-in-out infinite alternate}.seat.mood-win .arm.r{animation:waveR .3s ease-in-out infinite alternate}
+@keyframes waveL{from{transform:rotate(140deg)}to{transform:rotate(175deg)}}
+@keyframes waveR{from{transform:rotate(-140deg)}to{transform:rotate(-175deg)}}
+.seat.mood-win .leg{animation-duration:.25s}
+.seat.mood-sad .avwrap{transform:translateY(7px) rotate(-14deg)}
+.seat.mood-sad .cbody{transform:scaleY(.82)}
+.seat.mood-sad .arm.l{transform:rotate(4deg)}.seat.mood-sad .arm.r{transform:rotate(-4deg)}
+.seat.mood-sad .leg{animation:none;transform:rotate(0)}
+.seat.mood-hype .arm.l{transform:rotate(100deg)}.seat.mood-hype .arm.r{transform:rotate(-100deg)}
+.seat.mood-hype .avwrap,.seat.mood-hype .cbody{animation:hype .18s ease-in-out infinite alternate}
+@keyframes hype{from{transform:translateX(-2px) scale(1)}to{transform:translateX(2px) scale(1.06)}}
+.seat.mood-hype .leg{animation-duration:.2s}
 .seat.hit .avwrap,.seat.hit .cbody{animation:shake .45s ease-in-out}
-@keyframes shake{20%{transform:translateX(-7px) rotate(-8deg)}40%{transform:translateX(7px) rotate(8deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.seat.hit .arm.l{transform:rotate(150deg)}.seat.hit .arm.r{transform:rotate(-150deg)}
+@keyframes shake{20%{transform:translateX(-9px) rotate(-12deg)}40%{transform:translateX(9px) rotate(12deg)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
 .splat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--av)*.62);z-index:4;pointer-events:none;animation:splatin .3s ease-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 @keyframes splatin{from{transform:scale(2.2);opacity:0}}
 .seat:not(.me) .avwrap{cursor:pointer}
@@ -1518,10 +1554,11 @@ function renderTable(){
     const rm=isHost&&p.isBot&&(S.stage==='waiting'||S.stage==='showdown')?`<button class="rm" title="Mời máy rời bàn" onclick="send({t:'remove',id:'${esc(p.id)}'})">×</button>`:'';
     const hit=hitUntil[p.id]>Date.now(),mark=marks[p.id]&&marks[p.id].until>Date.now()?marks[p.id].item:'';
     const mood=winner?'win':p.folded?'sad':turn?'think':p.allin?'hype':'';
+    const look=lookOf(p.name);
     seats+=`<div class="seat ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded':''} ${winner?'winner':''} ${p.connected?'':'off'} ${hit?'hit':''} mood-${mood}" data-pid="${esc(p.id)}" style="left:${x}%;top:${y}%">
       ${bub}${hole}${me?myBadge:''}
-      <div class="avwrap" style="--pc:${pcol(p.id)}" ${me?'':`onclick="pickThrow('${esc(p.id)}',event)" title="Ném đồ vào ${esc(p.name)}"`}><div class="glow"></div>${avHTML(p.id,p.name)}${mark?`<span class="splat">${mark}</span>`:''}${ring}${S.dealerId===p.id&&S.stage!=='waiting'?'<div class="dbtn">D</div>':''}${rm}${MOOD_FX[mood]||''}</div>
-      <div class="cbody" style="--pc:${pcol(p.id)}"><div class="torso"></div><i class="arm l"></i><i class="arm r"></i></div>
+      <div class="avwrap" style="--pc:${pcol(p.id)}" ${me?'':`onclick="pickThrow('${esc(p.id)}',event)" title="Ném đồ vào ${esc(p.name)}"`}><div class="glow"></div>${avHTML(p.id,p.name)}${look.must?'<span class="must"></span>':''}${mood==='win'?'<span class="shades">🕶️</span>':''}${mood==='sad'?'<span class="tears"><i></i><i></i></span>':''}<span class="hat">${look.hat}</span>${mark?`<span class="splat">${mark}</span>`:''}${ring}${S.dealerId===p.id&&S.stage!=='waiting'?'<div class="dbtn">D</div>':''}${rm}${MOOD_FX[mood]||''}</div>
+      <div class="cbody v${look.shirt}" style="--pc:${pcol(p.id)}"><i class="leg l"></i><i class="leg r"></i><div class="torso"></div><i class="arm l"></i><i class="arm r"></i></div>
       <div class="plate"><div class="nm">${p.id===S.hostId?'👑 ':''}${esc(p.name)}${me?' (bạn)':''}${p.isBot?' 🤖':''}</div><div class="ch"><span class="chip gold sm"></span>${fmt(p.chips)}</div></div>
       ${tag?`<div class="tag ${tc}" ${tc==='hand'?`style="--hc:${HC[idxFromName(tag)]}"`:''}>${esc(tag)}</div>`:''}
     </div>`;
@@ -1751,7 +1788,10 @@ $('#btnMMute').onclick=toggleMMute;
 
 /* ===== Ném đồ vào người khác ===== */
 const THROW_ITEMS=[['🍅','Cà chua'],['🥚','Trứng'],['🩴','Dép'],['💩','...'],['🌹','Hoa'],['💋','Hôn'],['🍺','Mời bia'],['👏','Vỗ tay']];
-const MOOD_FX={win:'<span class="mfx">🎉</span>',sad:'<span class="mfx">💧</span>',think:'<span class="mfx">🤔</span>',hype:'<span class="mfx">🔥</span>'};
+const MOOD_FX={win:'<span class="mfx">🎉</span>',sad:'<span class="mfx">🌧️</span>',think:'<span class="mfx">💭</span>',hype:'<span class="mfx">💪</span>'};
+/* mỗi người một "bộ cánh" cố định theo tên: mũ, kiểu áo, ria mép */
+const HATS=['🎩','🧢','🤠','🎓','⛑️','👒','🪖','🎀','🍄','🦄','🐸','🍉'];
+function lookOf(name){let h=0;for(const ch of String(name))h=(h*131+ch.charCodeAt(0))>>>0;return{hat:HATS[h%HATS.length],shirt:(h>>>4)%4,must:((h>>>8)%3)===0};}
 const hitUntil={},marks={};
 function pickThrow(pid,ev){
   ev.stopPropagation();
